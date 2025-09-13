@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Campus Assistant</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; }
+    #chatBox {
+      width: 400px; margin: 40px auto; background: #fff; border-radius: 10px;
+      box-shadow: 0 2px 10px #ccc; padding: 20px;
+    }
+    .chat {
+      height: 350px; overflow-y: scroll; border: 1px solid #ddd; padding: 10px; background: #fafafa;
+      margin-bottom: 15px;
+    }
+    .userMsg { text-align: right; color: #2b7cff; margin: 5px 0; }
+    .botMsg { text-align: left; color: #474747; margin: 5px 0; }
+    #userInput { width: 77%; padding: 10px; }
+    #sendBtn { padding: 10px 15px; background: #2b7cff; color: #fff; border: none; border-radius: 5px; }
+    #sendBtn:hover { background: #0c5bc3; }
+  </style>
+</head>
+<body>
+  <div id="chatBox">
+    <h2>Smart Campus Assistant</h2>
+    <div id="chat" class="chat">
+      <div class="botMsg">Hello! Ask me about schedules, dining, library, or facilities.</div>
+    </div>
+    <input type="text" id="userInput" placeholder="Type your question..."/>
+    <button id="sendBtn">Send</button>
+  </div>
+
+  <script>
+    const chat = document.getElementById('chat');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function appendMessage(sender, text) {
+      const msg = document.createElement('div');
+      msg.className = sender === 'user' ? 'userMsg' : 'botMsg';
+      msg.innerText = text;
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function getBotResponse(input) {
+      input = input.toLowerCase();
+      if (input.includes('schedule')) return "Campus schedules are posted in the admin portal. Would you like today's class timings or special events?";
+      if (input.includes('dining')) return "Dining halls are open 8am-8pm. Today's special: Veg Biryani and Pasta!";
+      if (input.includes('library')) return "The library operates from 9am-9pm. E-books are available via the campus portal.";
+      if (input.includes('facility') || input.includes('facilities')) return "Facilities include gyms, labs, and student centers. Ask for opening hours?";
+      if (input.includes('admin') || input.includes('procedure')) return "For administrative procedures (like transcripts), visit the admin block or use the online portal.";
+      return "Sorry, I don't have that information. Please ask about schedules, dining, library, facilities, or admin services.";
+    }
+
+    sendBtn.onclick = () => {
+      const text = userInput.value.trim();
+      if (text) {
+        appendMessage('user', text);
+        setTimeout(() => {
+          const response = getBotResponse(text);
+          appendMessage('bot', response);
+        }, 500);
+        userInput.value = '';
+      }
+    };
+
+    userInput.addEventListener("keypress", function (e) {
+      if (e.key === "Enter") sendBtn.click();
+    });
+  </script>
+</body>
+</html>
